@@ -20,6 +20,7 @@ from . import (
     music,
     personal,
     ping,
+    timers,
     tones,
     triggers,
     voices,
@@ -64,6 +65,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: EchoLocalEntry) -> bool:
         dashboard.async_setup(hass)
         fetch.async_setup(hass)
         music.async_setup(hass)
+        timers.async_setup(hass)
 
     await dashboard.async_prune(hass)
 

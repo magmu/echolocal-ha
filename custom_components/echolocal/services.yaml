@@ -236,3 +236,44 @@ call_end:
     reason:
       selector:
         text:
+timer_start:
+  fields:
+    node:
+      required: true
+      example: kitchen
+      selector:
+        text:
+    duration:
+      required: true
+      example: "00:10:00"
+      selector:
+        duration:
+    name:
+      example: Pasta
+      selector:
+        text:
+timers:
+  fields:
+    node:
+      required: true
+      example: kitchen
+      selector:
+        text:
+timer_pause:
+  fields:
+    timer_id:
+      required: true
+      selector:
+        text:
+timer_resume:
+  fields:
+    timer_id:
+      required: true
+      selector:
+        text:
+timer_cancel:
+  fields:
+    timer_id:
+      required: true
+      selector:
+        text:

@@ -188,6 +188,43 @@
         "session": { "name": "Session", "description": "The call that ended." },
         "reason": { "name": "Reason", "description": "Why the call ended." }
       }
+    },
+    "timer_start": {
+      "name": "Start a voice timer",
+      "description": "Starts a voice timer on a device, as if it were asked by voice.",
+      "fields": {
+        "node": { "name": "Device", "description": "The device's name." },
+        "duration": { "name": "Duration", "description": "How long the timer runs." },
+        "name": { "name": "Name", "description": "The timer's name." }
+      }
+    },
+    "timers": {
+      "name": "List voice timers",
+      "description": "The voice timers running or paused on a device, oldest first.",
+      "fields": {
+        "node": { "name": "Device", "description": "The device's name." }
+      }
+    },
+    "timer_pause": {
+      "name": "Pause a voice timer",
+      "description": "Pauses one voice timer.",
+      "fields": {
+        "timer_id": { "name": "Timer", "description": "The timer's id." }
+      }
+    },
+    "timer_resume": {
+      "name": "Resume a voice timer",
+      "description": "Resumes one paused voice timer.",
+      "fields": {
+        "timer_id": { "name": "Timer", "description": "The timer's id." }
+      }
+    },
+    "timer_cancel": {
+      "name": "Cancel a voice timer",
+      "description": "Cancels one voice timer.",
+      "fields": {
+        "timer_id": { "name": "Timer", "description": "The timer's id." }
+      }
     }
   }
 }

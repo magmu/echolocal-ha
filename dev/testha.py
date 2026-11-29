@@ -86,8 +86,11 @@ def tokens(base, store):
     return got["access_token"]
 
 
-def flow(base, token, handler, answers):
-    step = call(base, "/api/config/config_entries/flow", {"handler": handler}, token=token)
+def flow(base, token, handler, answers, entry_id=None):
+    start = {"handler": handler}
+    if entry_id:
+        start["entry_id"] = entry_id
+    step = call(base, "/api/config/config_entries/flow", start, token=token)
     while step.get("type") == "form":
         fields = {f["name"] for f in step.get("data_schema", [])}
         reply = {k: v for k, v in answers.items() if k in fields}
@@ -119,7 +122,31 @@ def key(device):
     raise LookupError(f"no key at {path} via {serial}")
 
 
-def quiet(base, token):
+def entry_for(base, token, name):
+    for entry in call(base, "/api/config/config_entries/entry", token=token):
+        if entry.get("domain") == "esphome" and entry.get("title", "").lower() == name.lower():
+            return entry["entry_id"]
+    return None
+
+
+def actions(base, token):
+    for entry in call(base, "/api/config/config_entries/entry", token=token):
+        if entry.get("domain") != "esphome":
+            continue
+        step = call(
+            base, "/api/config/config_entries/options/flow", {"handler": entry["entry_id"]}, token=token
+        )
+        if step.get("type") == "form":
+            call(
+                base,
+                f"/api/config/config_entries/options/flow/{step['flow_id']}",
+                {"allow_service_calls": True},
+                token=token,
+            )
+            print(f"{entry['title']}: actions allowed")
+
+
+def satellites(base, token):
     url = base.replace("http", "ws", 1) + "/api/websocket"
     with connect(url, max_size=None) as ws:
         ws.recv()
@@ -130,7 +157,7 @@ def quiet(base, token):
         wanted = [
             e["entity_id"]
             for e in entries
-            if e["entity_id"].startswith("assist_satellite.") and not e.get("disabled_by")
+            if e["entity_id"].startswith("assist_satellite.") and e.get("disabled_by") == "user"
         ]
         for n, entity_id in enumerate(wanted, start=2):
             ws.send(
@@ -139,12 +166,12 @@ def quiet(base, token):
                         "id": n,
                         "type": "config/entity_registry/update",
                         "entity_id": entity_id,
-                        "disabled_by": "user",
+                        "disabled_by": None,
                     }
                 )
             )
             ws.recv()
-            print(f"{entity_id}: disabled")
+            print(f"{entity_id}: enabled")
 
 
 def reachable(host, port):
@@ -191,10 +218,14 @@ def main():
             print(f"{name}: skipped, {err}")
             continue
         result = flow(args.base, token, "esphome", answers)
-        print(f"{name}:", result.get("reason", "added"))
+        reason = result.get("reason", "added")
+        if reason.startswith("already_configured") and (entry := entry_for(args.base, token, name)):
+            reason = flow(args.base, token, "esphome", answers, entry_id=entry).get("reason")
+        print(f"{name}:", reason)
 
     time.sleep(5)
-    quiet(args.base, token)
+    actions(args.base, token)
+    satellites(args.base, token)
 
     print(f"HASS_SERVER={args.base} HASS_TOKEN=$(cat {store}/token)")
 
