@@ -95,15 +95,12 @@ config and the dashboard layout.
 
 Needs Home Assistant **2026.8** or newer.
 
-### HACS (custom repository)
+### Marketplace
 
 [![My Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ygelfand&repository=echolocal-ha&category=Integration)
 
-Click the badge to add this repo to HACS, or add it manually:
-
-1. HACS → ⋮ → **Custom repositories**
-2. Add `https://github.com/ygelfand/echolocal-ha` with category **Integration**
-3. Install **EchoLocal**, then restart Home Assistant
+Click the badge to open EchoLocal in the Marketplace, or search the Marketplace for **EchoLocal**.
+Download it, then restart Home Assistant.
 
 ### Manual
 
@@ -119,4 +116,4 @@ to show the dashboard in the sidebar.
 MIT.
 
 [hacs]: https://github.com/hacs/integration
-[hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg
+[hacs-badge]: https://img.shields.io/badge/HACS-Default-41BDF5.svg
