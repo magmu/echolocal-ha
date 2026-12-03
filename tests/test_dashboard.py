@@ -4,7 +4,7 @@ from homeassistant.components.frontend import DATA_THEMES
 from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.echolocal import dashboard
 from custom_components.echolocal.const import CONF_PANEL_USERS, DOMAIN
